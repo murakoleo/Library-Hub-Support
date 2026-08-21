@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Library Hub サポートポータル</title>
+	<style>
+		:root {
+			--primary: #3b82f6;
+			--primary-dark: #1d4ed8;
+			--primary-light: #eff6ff;
+			--accent: #f43f5e;
+			--bg: #f8fafc;
+			--surface: #ffffff;
+			--text: #0f172a;
+			--text-muted: #64748b;
+			--border: #e2e8f0;
+			--border-focus: #3b82f6;
+			--success: #10b981;
+			--warning: #f59e0b;
+			--purple: #8b5cf6;
+			--radius: 16px;
+			--radius-sm: 10px;
+			--shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+			--shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+		}
+
+		* {
+			box-sizing: border-box;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+			background-color: var(--bg);
+			color: var(--text);
+			margin: 0;
+			padding: 20px 16px;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.app-container {
+			width: 100%;
+			max-width: 580px;
+			margin: auto;
+		}
+
+		.screen {
+			display: none;
+		}
+
+		.screen.active {
+			display: block;
+			animation: slideFade 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		@keyframes slideFade {
+			from {
+				opacity: 0;
+				transform: translateY(6px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.app-header {
+			text-align: center;
+			margin-bottom: 24px;
+		}
+
+		.app-header h1 {
+			font-size: 1.6rem;
+			margin: 0;
+			color: var(--primary-dark);
+			font-weight: 800;
+		}
+
+		.app-header p {
+			color: var(--text-muted);
+			font-size: 0.88rem;
+			margin: 6px 0 0 0;
+		}
+
+		.card {
+			background: var(--surface);
+			border-radius: var(--radius);
+			padding: 24px;
+			box-shadow: var(--shadow);
+			border: 1px solid var(--border);
+			margin-bottom: 18px;
+		}
+
+		.nav-card {
+			display: flex;
+			align-items: center;
+			padding: 20px;
+			background: var(--surface);
+			border: 2px solid transparent;
+			border-radius: var(--radius);
+			box-shadow: var(--shadow);
+			cursor: pointer;
+			margin-bottom: 14px;
+			transition: all 0.18s ease;
+		}
+
+		.nav-card:hover {
+			border-color: var(--primary);
+			transform: translateY(-2px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.nav-card:active {
+			transform: scale(0.98);
+		}
+
+		.nav-card.highlight {
+			background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+			border: 2px solid #86efac;
+		}
+
+		.nav-card.highlight:hover {
+			border-color: var(--success);
+		}
+
+		.nav-card .icon {
+			font-size: 1.9rem;
+			margin-right: 16px;
+			background: var(--primary-light);
+			width: 56px;
+			height: 56px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 14px;
+			flex-shrink: 0;
+		}
+
+		.nav-card.highlight .icon {
+			background: #dcfce7;
+		}
+
+		.help-link-card {
+			display: flex;
+			align-items: center;
+			padding: 18px 20px;
+			border-radius: var(--radius);
+			text-decoration: none;
+			margin-bottom: 14px;
+			box-shadow: var(--shadow);
+			transition: all 0.18s ease;
+			cursor: pointer;
+		}
+
+		.help-link-card:active {
+			transform: scale(0.98);
+		}
+
+		.help-card-faq {
+			background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+			border: 2px solid #93c5fd;
+			color: #1e40af;
+		}
+
+		.help-card-faq:hover {
+			border-color: var(--primary);
+			transform: translateY(-2px);
+		}
+
+		.help-card-trouble {
+			background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+			border: 2px solid #86efac;
+			color: #166534;
+		}
+
+		.help-card-trouble:hover {
+			border-color: var(--success);
+			transform: translateY(-2px);
+		}
+
+		.help-link-card .icon-box {
+			font-size: 2rem;
+			margin-right: 16px;
+			background: #ffffff;
+			width: 52px;
+			height: 52px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 12px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+			flex-shrink: 0;
+		}
+
+		.btn-back {
+			background: none;
+			border: none;
+			color: var(--text-muted);
+			font-size: 0.9rem;
+			font-weight: 700;
+			cursor: pointer;
+			padding: 8px 0;
+			margin-bottom: 12px;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.btn-back:hover {
+			color: var(--primary-dark);
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			padding: 14px;
+			background: var(--primary);
+			color: #fff;
+			border: none;
+			border-radius: var(--radius-sm);
+			font-size: 1rem;
+			font-weight: 700;
+			cursor: pointer;
+			text-align: center;
+			text-decoration: none;
+			transition: all 0.15s ease;
+			user-select: none;
+		}
+
+		.btn:hover {
+			background: var(--primary-dark);
+		}
+
+		.btn:active {
+			transform: scale(0.98);
+		}
+
+		.btn:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+
+		.btn-success {
+			background: var(--success);
+		}
+
+		.btn-success:hover {
+			background: #059669;
+		}
+
+		.spinner {
+			display: inline-block;
+			width: 16px;
+			height: 16px;
+			border: 2px solid rgba(255, 255, 255, 0.4);
+			border-radius: 50%;
+			border-top-color: #fff;
+			animation: spin 0.6s linear infinite;
+			margin-right: 8px;
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
+		.alert-banner {
+			background: #fffbeb;
+			border: 1.5px solid #fde68a;
+			border-radius: var(--radius-sm);
+			padding: 14px;
+			margin-bottom: 18px;
+			font-size: 0.88rem;
+			color: #92400e;
+			line-height: 1.5;
+		}
+
+		.alert-banner strong {
+			color: #b45309;
+		}
+
+		.ticket-box {
+			background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+			border: 2px dashed #fda4af;
+			border-radius: var(--radius);
+			padding: 22px;
+			text-align: center;
+			margin: 18px 0;
+		}
+
+		.ticket-code {
+			font-family: monospace;
+			font-size: 2.3rem;
+			font-weight: 800;
+			color: #be123c;
+			letter-spacing: 3px;
+			margin: 8px 0;
+		}
+
+		.btn-copy {
+			background: #fff;
+			color: #be123c;
+			border: 1.5px solid #fecdd3;
+			padding: 8px 18px;
+			border-radius: 20px;
+			font-weight: 700;
+			font-size: 0.85rem;
+			cursor: pointer;
+			transition: all 0.15s;
+		}
+
+		.btn-copy.copied {
+			background: var(--success);
+			color: #fff;
+			border-color: var(--success);
+		}
+
+		.inline-msg {
+			padding: 12px 16px;
+			border-radius: var(--radius-sm);
+			font-size: 0.88rem;
+			font-weight: 600;
+			margin-top: 14px;
+			display: none;
+		}
+
+		.msg-error {
+			background: #fef2f2;
+			color: #991b1b;
+			border: 1px solid #fecaca;
+		}
+
+		.form-group {
+			margin-bottom: 15px;
+		}
+
+		label {
+			display: block;
+			font-weight: 700;
+			font-size: 0.85rem;
+			margin-bottom: 6px;
+			color: #334155;
+		}
+
+		input[type="text"],
+		input[type="password"],
+		textarea,
+		select {
+			width: 100%;
+			padding: 12px 14px;
+			border: 1.5px solid var(--border);
+			border-radius: var(--radius-sm);
+			font-size: 0.95rem;
+			transition: all 0.15s;
+			background: #fff;
+		}
+
+		input:focus,
+		textarea:focus,
+		select:focus {
+			outline: none;
+			border-color: var(--border-focus);
+			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+		}
+
+		.large-input {
+			font-size: 1.5rem;
+			font-weight: 800;
+			text-align: center;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			font-family: monospace;
+			padding: 16px;
+		}
+
+		.admin-controls {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 12px;
+		}
+
+		.admin-search-input {
+			flex: 2;
+			padding: 10px 12px;
+			font-size: 0.88rem;
+			border-radius: var(--radius-sm);
+		}
+
+		.admin-sort-select {
+			flex: 1;
+			padding: 10px 8px;
+			font-size: 0.85rem;
+			font-weight: 700;
+			border-radius: var(--radius-sm);
+		}
+
+		.status-group {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 8px;
+			margin: 8px 0 16px 0;
+		}
+
+		.status-btn {
+			padding: 12px 4px;
+			border: 2px solid var(--border);
+			background: var(--surface);
+			border-radius: var(--radius-sm);
+			font-size: 0.84rem;
+			font-weight: 700;
+			cursor: pointer;
+			text-align: center;
+			transition: all 0.15s;
+			color: var(--text-muted);
+		}
+
+		.status-btn.selected-pending {
+			border-color: var(--warning);
+			background: #fef3c7;
+			color: #92400e;
+		}
+
+		.status-btn.selected-progress {
+			border-color: var(--primary);
+			background: #dbeafe;
+			color: #1e40af;
+		}
+
+		.status-btn.selected-done {
+			border-color: var(--success);
+			background: #d1fae5;
+			color: #065f46;
+		}
+
+		/* ユーザー詳細バッジ */
+		.user-info-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			background: #f1f5f9;
+			color: #334155;
+			padding: 2px 8px;
+			border-radius: 6px;
+			font-size: 0.78rem;
+			font-weight: 700;
+			border: 1px solid #e2e8f0;
+		}
+
+		.memo-box {
+			background: #faf5ff;
+			border: 1.5px dashed var(--purple);
+			border-radius: var(--radius-sm);
+			padding: 12px;
+			margin-top: 14px;
+			margin-bottom: 14px;
+		}
+
+		.memo-box label {
+			color: #6b21a8;
+		}
+
+		.memo-textarea {
+			width: 100%;
+			border: 1px solid #d8b4fe;
+			border-radius: 6px;
+			padding: 8px 10px;
+			font-size: 0.88rem;
+			resize: vertical;
+		}
+
+		.tab-bar {
+			display: flex;
+			gap: 6px;
+			background: #f1f5f9;
+			padding: 4px;
+			border-radius: var(--radius-sm);
+			margin-bottom: 12px;
+			overflow-x: auto;
+		}
+
+		.tab-btn {
+			flex: 1;
+			padding: 8px 6px;
+			border: none;
+			background: transparent;
+			border-radius: 8px;
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--text-muted);
+			cursor: pointer;
+			white-space: nowrap;
+		}
+
+		.tab-btn.active {
+			background: #fff;
+			color: var(--text);
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+		}
+
+		.editor-container {
+			border: 1.5px solid var(--border);
+			border-radius: var(--radius-sm);
+			overflow: hidden;
+			margin-top: 6px;
+		}
+
+		.editor-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			background: #f8fafc;
+			padding: 8px;
+			border-bottom: 1.5px solid var(--border);
+			align-items: center;
+		}
+
+		.tool-group {
+			display: inline-flex;
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			padding: 2px;
+		}
+
+		.tool-btn {
+			background: transparent;
+			border: none;
+			border-radius: 4px;
+			padding: 5px 8px;
+			font-size: 0.85rem;
+			font-weight: 700;
+			cursor: pointer;
+			color: #334155;
+		}
+
+		.color-picker-dropdown {
+			display: inline-flex;
+			gap: 5px;
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			padding: 4px 8px;
+			align-items: center;
+		}
+
+		.color-chip {
+			width: 18px;
+			height: 18px;
+			border-radius: 50%;
+			cursor: pointer;
+			border: 1.5px solid rgba(0, 0, 0, 0.15);
+			transition: transform 0.1s;
+		}
+
+		.color-chip:hover {
+			transform: scale(1.25);
+		}
+
+		.rich-editor {
+			width: 100%;
+			min-height: 160px;
+			max-height: 300px;
+			overflow-y: auto;
+			padding: 14px;
+			background: #fff;
+			font-size: 0.95rem;
+			line-height: 1.6;
+			outline: none;
+		}
+
+		.progress-track {
+			display: flex;
+			justify-content: space-between;
+			position: relative;
+			margin: 24px 0 32px 0;
+		}
+
+		.progress-track::before {
+			content: '';
+			position: absolute;
+			top: 13px;
+			left: 10%;
+			right: 10%;
+			height: 4px;
+			background: var(--border);
+			z-index: 1;
+		}
+
+		.progress-bar-fill {
+			position: absolute;
+			top: 13px;
+			left: 10%;
+			height: 4px;
+			background: var(--primary);
+			z-index: 2;
+			transition: width 0.35s ease;
+		}
+
+		.step-item {
+			position: relative;
+			z-index: 3;
+			text-align: center;
+			width: 33.33%;
+		}
+
+		.step-dot {
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			background: var(--surface);
+			border: 3px solid var(--border);
+			margin: 0 auto 6px auto;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.75rem;
+			font-weight: bold;
+		}
+
+		.step-item.active .step-dot {
+			background: var(--primary);
+			border-color: var(--primary);
+			color: #fff;
+		}
+
+		.step-item.completed .step-dot {
+			background: var(--success);
+			border-color: var(--success);
+			color: #fff;
+		}
+
+		.step-label {
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--text-muted);
+		}
+
+		#toast {
+			visibility: hidden;
+			min-width: 240px;
+			background: #0f172a;
+			color: #fff;
+			text-align: center;
+			border-radius: 50px;
+			padding: 12px 24px;
+			position: fixed;
+			z-index: 9999;
+			top: 24px;
+			left: 50%;
+			transform: translateX(-50%) translateY(-10px);
+			font-size: 0.88rem;
+			font-weight: 700;
+			opacity: 0;
+			transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+			box-shadow: var(--shadow-lg);
+		}
+
+		#toast.show {
+			visibility: visible;
+			opacity: 1;
+			transform: translateX(-50%) translateY(0);
+		}
+
+		.admin-bar {
+			margin-top: auto;
+			padding: 14px;
+			text-align: center;
+			background: #e2e8f0;
+			border-radius: var(--radius-sm);
+			cursor: pointer;
+			font-size: 0.84rem;
+			font-weight: 700;
+			color: #475569;
+			width: 100%;
+		}
+
+		.admin-bar:hover {
+			background: #cbd5e1;
+		}
+
+		.admin-item {
+			background: var(--surface);
+			border: 1.5px solid var(--border);
+			border-radius: var(--radius-sm);
+			padding: 14px;
+			margin-bottom: 10px;
+			cursor: pointer;
+			transition: all 0.15s;
+		}
+
+		.admin-item:hover {
+			border-color: var(--primary);
+			transform: translateY(-1px);
+		}
+
+		.badge {
+			display: inline-block;
+			font-size: 0.72rem;
+			font-weight: 800;
+			padding: 3px 8px;
+			border-radius: 20px;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="app-container">
+
+		<!-- 1. ホーム画面 -->
+		<div id="screen-home" class="screen active">
+			<div class="app-header">
+				<h1>Library Hub Support</h1>
+				<p>お問い合わせ・回答状況確認ポータル</p>
+			</div>
+
+			<div class="nav-card highlight" onclick="goToFaq()">
+				<div class="icon">🛠️</div>
+				<div>
+					<div style="font-size:1.1rem; font-weight:800; color:#15803d;">よくある質問と、困ったときの直し方</div>
+					<div style="font-size:0.82rem; color:#166534; margin-top:2px;">お問い合わせの前にまずこちらをご確認ください</div>
+				</div>
+			</div>
+
+			<div class="nav-card" onclick="goToInquiry()">
+				<div class="icon">✉️</div>
+				<div>
+					<div style="font-size:1.15rem; font-weight:800;">お問い合わせをする</div>
+					<div style="font-size:0.84rem; color:var(--text-muted);">受付番号を発行し、フォームから回答</div>
+				</div>
+			</div>
+
+			<div class="nav-card" onclick="goToStatus()">
+				<div class="icon">🔍</div>
+				<div>
+					<div style="font-size:1.15rem; font-weight:800;">回答・進捗を確認する</div>
+					<div style="font-size:0.84rem; color:var(--text-muted);">受付番号で対応状況や回答を確認</div>
+				</div>
+			</div>
+
+			<div class="admin-bar" onclick="goToAdminAuth()">🔒 管理者メニュー（回答作成）</div>
+		</div>
+
+
+		<!-- 画面: よくある質問・困ったときの直し方 -->
+		<div id="screen-faq" class="screen">
+			<button class="btn-back" onclick="goToHome()">← ホームに戻る</button>
+
+			<div class="card">
+				<h2 style="margin-top:0; font-size:1.2rem; font-weight:800; color:#15803d;">
+					🛠️ ヘルプ ＆ 自己解決ガイド
+				</h2>
+
+				<div class="alert-banner">
+					<strong>⚠️ お問い合わせの前に必ずお読みください</strong><br>
+          多くのトラブルは以下のページで直ります。該当するボタンを押してご確認ください。
+        </div>
+
+					<a id="faqLinkBtn" href="#" target="_blank" class="help-link-card help-card-faq">
+						<div class="icon-box">💡</div>
+						<div>
+							<div style="font-size:1.05rem; font-weight:800;">よくある質問（FAQ）を開く ➔</div>
+							<div style="font-size:0.8rem; color:#1e40af; margin-top:2px;">よくあるご質問や仕様について確認できます</div>
+						</div>
+					</a>
+
+					<a id="troubleLinkBtn" href="#" target="_blank" class="help-link-card help-card-trouble">
+						<div class="icon-box">🔧</div>
+						<div>
+							<div style="font-size:1.05rem; font-weight:800;">困ったときの直し方を開く ➔</div>
+							<div style="font-size:0.8rem; color:#166534; margin-top:2px;">動かない・エラーが出たときの復旧手順はこちら</div>
+						</div>
+					</a>
+
+					<div
+						style="margin-top:22px; padding-top:16px; border-top:2px dashed var(--border); text-align:center;">
+						<p style="font-size:0.85rem; font-weight:700; color:#334155; margin-bottom:10px;">
+							上記を確認しても解決しない場合は、お問い合わせください
+						</p>
+						<button class="btn btn-success" onclick="goToInquiry()">お問い合わせへ進む ➔</button>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- 2. お問い合わせ画面 -->
+			<div id="screen-inquiry" class="screen">
+				<button class="btn-back" onclick="goToHome()">← ホームに戻る</button>
+
+				<div class="card">
+					<h2 style="margin-top:0; font-size:1.25rem; font-weight:800;">お問い合わせの手順</h2>
+					<p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+						以下の受付番号を<strong>コピーまたはメモ</strong>してから、フォームへお進みください。
+					</p>
+
+					<div class="ticket-box">
+						<div style="font-size:0.8rem; font-weight:800; color:#be123c;">あなたの受付番号（自動発行）</div>
+						<div class="ticket-code" id="displayTicket">---</div>
+						<button type="button" id="copyBtn" class="btn-copy" onclick="copyTicket()">📋 番号をコピー</button>
+					</div>
+
+					<a id="googleFormLinkBtn" href="#" target="_blank" class="btn btn-success" style="margin-top:8px;">
+						Googleフォームを開いて回答する ➔
+					</a>
+
+					<p
+						style="font-size:0.8rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
+						※フォーム内の「受付番号」欄に上記番号をご入力ください。
+					</p>
+				</div>
+			</div>
+
+
+			<!-- 3. 回答・進捗確認画面 -->
+			<div id="screen-status" class="screen">
+				<button class="btn-back" onclick="goToHome()">← ホームに戻る</button>
+
+				<div class="card">
+					<h2 style="margin-top:0; font-size:1.25rem; text-align:center; font-weight:800;">対応状況・回答の確認</h2>
+
+					<input type="text" id="inputCheckTicket" class="large-input" placeholder="ABC-1234" maxlength="8" oninput="formatTicketInput(this)" onkeydown="if(event.key==='Enter') searchStatus()">
+					<button id="btnCheckStatus" class="btn" onclick="searchStatus()">状況を確認する</button>
+
+					<div id="statusInlineMsg" class="inline-msg msg-error"></div>
+
+					<div id="resultContainer" style="display:none; margin-top:24px;">
+						<div class="progress-track">
+							<div id="progressFill" class="progress-bar-fill" style="width:0%;"></div>
+							<div class="step-item" id="step1">
+								<div class="step-dot">1</div>
+								<div class="step-label">受付済み</div>
+							</div>
+							<div class="step-item" id="step2">
+								<div class="step-dot">2</div>
+								<div class="step-label">対応中</div>
+							</div>
+							<div class="step-item" id="step3">
+								<div class="step-dot">3</div>
+								<div class="step-label">回答完了</div>
+							</div>
+						</div>
+
+						<div
+							style="background:#f8fafc; border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:18px;">
+							<div style="font-size:0.8rem; color:var(--text-muted); font-weight:800;">お問い合わせ内容:</div>
+							<div id="userProblemText" style="margin:4px 0 16px 0; font-size:0.95rem;"></div>
+
+							<div style="font-size:0.8rem; color:var(--primary); font-weight:800;">サポートからの返答:</div>
+							<div id="supportReplyText"
+								style="margin-top:6px; font-size:0.96rem; line-height:1.7; background:#fff; padding:14px; border-radius:8px; border:1px solid var(--border);">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- 4. 管理者ログイン -->
+			<div id="screen-admin-auth" class="screen">
+				<button class="btn-back" onclick="goToHome()">← ホームに戻る</button>
+				<div class="card">
+					<h2 style="margin-top:0; font-size:1.25rem;">管理者認証</h2>
+					<input type="password" id="adminPasswordInput" placeholder="管理者パスワード" onkeydown="if(event.key==='Enter') loginAdmin()" style="margin-bottom:14px;">
+					<button id="btnAdminLogin" class="btn" onclick="loginAdmin()">ログイン</button>
+					<div id="authInlineMsg" class="inline-msg msg-error"></div>
+				</div>
+			</div>
+
+
+			<!-- 5. 管理者ダッシュボード -->
+			<div id="screen-admin-dashboard" class="screen">
+				<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+					<button class="btn-back" onclick="goToHome()" style="margin:0;">← ログアウト</button>
+					<button onclick="loadAdminList()" style="background:#fff; border:1.5px solid var(--border); padding:6px 14px; border-radius:8px; font-weight:700; cursor:pointer;">🔄 更新</button>
+				</div>
+
+				<div class="tab-bar">
+					<button class="tab-btn active" onclick="filterAdminList('all', this)">すべて (<span id="count-all">0</span>)</button>
+					<button class="tab-btn" onclick="filterAdminList('受付済み', this)">⏳ 受付済 (<span id="count-pending">0</span>)</button>
+					<button class="tab-btn" onclick="filterAdminList('対応中', this)">⚙️ 対応中 (<span id="count-progress">0</span>)</button>
+					<button class="tab-btn" onclick="filterAdminList('回答完了', this)">✅ 完了 (<span id="count-done">0</span>)</button>
+				</div>
+
+				<!-- ★ 検索バー（クラス・出席番号・メアドでも検索可能） -->
+				<div class="admin-controls">
+					<input type="text" id="adminSearchInput" class="admin-search-input" placeholder="🔍 検索 (HR/番号/名前/メアド/内容/メモ)..." oninput="onSearchOrSortChange()">
+					<select id="adminSortSelect" class="admin-sort-select" onchange="onSearchOrSortChange()">
+          <option value="newest">新しい順</option>
+          <option value="oldest">古い順</option>
+          <option value="class">クラス順</option>
+          <option value="status">状態順</option>
+        </select>
+				</div>
+
+				<div class="card">
+					<div id="adminListContainer">読み込み中...</div>
+				</div>
+
+				<!-- 返答編集エリア -->
+				<div id="adminEditModal" class="card" style="display:none; border:2px solid var(--primary);">
+					<h3 id="editModalTitle" style="margin-top:0; font-size:1.15rem; color:var(--primary-dark);">返答を作成
+					</h3>
+
+					<!-- ★ 生徒情報（クラス・出席番号・氏名・メアド）表示エリア -->
+					<div
+						style="font-size:0.84rem; background:#f1f5f9; padding:12px; border-radius:8px; margin-bottom:12px; line-height:1.6;">
+						<div><strong>生徒情報:</strong>
+							<span id="editStudentInfo" style="color:var(--text); font-weight:bold;"></span></div>
+						<div><strong>メールアドレス:</strong>
+							<span id="editUserEmail" style="color:#2563eb; font-weight:bold;"></span></div>
+						<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">
+							<strong>問題内容:</strong>
+							<div id="editUserProblem" style="color:var(--text); margin-top:2px;"></div>
+						</div>
+					</div>
+
+					<label>対応ステータスを選択</label>
+					<div class="status-group">
+						<button type="button" class="status-btn" id="stBtn-pending" onclick="selectStatus('受付済み')">⏳ 受付済み</button>
+						<button type="button" class="status-btn" id="stBtn-progress" onclick="selectStatus('対応中')">⚙️ 対応中</button>
+						<button type="button" class="status-btn" id="stBtn-done" onclick="selectStatus('回答完了')">✅ 回答完了</button>
+					</div>
+
+					<label>返答内容（装飾ツールバー）</label>
+					<div class="editor-container">
+						<div class="editor-toolbar">
+							<div class="tool-group">
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('bold')" title="太字"><b>B</b></button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('underline')" title="下線"><u>U</u></button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('strikeThrough')" title="取消線"><s>S</s></button>
+							</div>
+
+							<div class="tool-group">
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('fontSize', '3')" title="標準">小</button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('fontSize', '5')" title="大">大</button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('fontSize', '6')" title="特大">特大</button>
+							</div>
+
+							<div class="color-picker-dropdown" title="文字色を選択">
+								<span style="font-size:0.75rem; font-weight:bold;">色:</span>
+								<div class="color-chip" style="background:#0f172a;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#0f172a')"></div>
+								<div class="color-chip" style="background:#e11d48;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#e11d48')"></div>
+								<div class="color-chip" style="background:#2563eb;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#2563eb')"></div>
+								<div class="color-chip" style="background:#16a34a;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#16a34a')"></div>
+								<div class="color-chip" style="background:#d97706;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#d97706')"></div>
+								<div class="color-chip" style="background:#9333ea;" onmousedown="event.preventDefault()"
+									onclick="applyTextColor('#9333ea')"></div>
+							</div>
+
+							<div class="color-picker-dropdown" title="背景マーカー">
+								<span style="font-size:0.75rem; font-weight:bold;">マ:</span>
+								<div class="color-chip" style="background:#fef08a;" onmousedown="event.preventDefault()"
+									onclick="applyHighlight('#fef08a')"></div>
+								<div class="color-chip" style="background:#bbf7d0;" onmousedown="event.preventDefault()"
+									onclick="applyHighlight('#bbf7d0')"></div>
+								<div class="color-chip" style="background:#fecdd3;" onmousedown="event.preventDefault()"
+									onclick="applyHighlight('#fecdd3')"></div>
+								<div class="color-chip" style="background:#bae6fd;" onmousedown="event.preventDefault()"
+									onclick="applyHighlight('#bae6fd')"></div>
+							</div>
+
+							<div class="tool-group">
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('insertUnorderedList')" title="箇条書き">•</button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('insertOrderedList')" title="番号リスト">1.</button>
+								<button type="button" class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('removeFormat')" title="装飾解除" style="color:#64748b;">クリア</button>
+							</div>
+						</div>
+						<div id="editReplyEditor" class="rich-editor" contenteditable="true"></div>
+					</div>
+
+					<div class="memo-box">
+						<label>🔒 内部メモ（管理者専用・ユーザーには非表示）</label>
+						<textarea id="editMemoText" class="memo-textarea" rows="2" placeholder="自分用のメモ（例: 〇〇先生に確認中など）"></textarea>
+					</div>
+
+					<div style="display:flex; gap:10px; margin-top:16px;">
+						<button id="btnSaveReply" class="btn btn-success" onclick="saveAdminReply()">保存して更新</button>
+						<button class="btn" style="background:#64748b;" onclick="closeAdminEdit()">閉じる</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<div id="toast"></div>
+
+		<script>
+			// =========================================================
+    // ★ 設定：リンク先URLをご自身のものに書き換えてください
+    // =========================================================
+    // ① よくある質問（FAQ）のリンク先URL
+    const FAQ_PAGE_URL     = "https://docs.google.com/document/d/1MO3uaB6GChmiiow5fWnSusdBRjjOpKkCXEIMlkHKQtQ/edit?tab=t.0";
+
+    // ② 困ったときの直し方のリンク先URL
+    const TROUBLE_PAGE_URL = "https://docs.google.com/document/d/10G0TFn7XZudWZaAMNpXSOl9KU9nq01AoARbE9qgYz68/edit?tab=t.0";
+
+    // ③ Googleフォームの送信リンク
+    const GOOGLE_FORM_URL  = "https://forms.gle/whjAZL5xjhW4wWHq9";
+
+    // ④ デプロイしたGASのURL(/exec)
+    const GAS_API_URL      = "https://script.google.com/macros/s/AKfycbxJA-2aNXgeDiK4kPcu-7Tx9KUxOalO4vYaNmwMsHX2UJ5Rj6VtplNf_IJqtzxUvdA/exec";
+    // =========================================================
+
+    let currentTicket = "";
+    let adminAuthPassword = "";
+    let currentEditingTicketId = "";
+    let currentSelectedStatus = "受付済み";
+    let fullAdminList = [];
+    let currentFilterStatus = "all";
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('faqLinkBtn').href = FAQ_PAGE_URL;
+      document.getElementById('troubleLinkBtn').href = TROUBLE_PAGE_URL;
+    });
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goToHome() { showScreen('screen-home'); }
+    function goToFaq() { showScreen('screen-faq'); }
+    function goToInquiry() {
+      generateTicket();
+      showScreen('screen-inquiry');
+    }
+    function goToStatus() {
+      showScreen('screen-status');
+      hideInlineMsg('statusInlineMsg');
+      document.getElementById('resultContainer').style.display = 'none';
+      setTimeout(() => document.getElementById('inputCheckTicket').focus(), 100);
+    }
+    function goToAdminAuth() {
+      showScreen('screen-admin-auth');
+      hideInlineMsg('authInlineMsg');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function showInlineMsg(elemId, msg) {
+      const el = document.getElementById(elemId);
+      el.innerText = msg;
+      el.style.display = 'block';
+    }
+    function hideInlineMsg(elemId) {
+      document.getElementById(elemId).style.display = 'none';
+    }
+
+    function formatTicketInput(input) {
+      let val = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (val.length > 3) {
+        val = val.substring(0, 3) + '-' + val.substring(3, 7);
+      }
+      input.value = val;
+    }
+
+    function generateTicket() {
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const nums = "0123456789";
+      let l = "", n = "";
+      for (let i = 0; i < 3; i++) l += letters.charAt(Math.floor(Math.random() * letters.length));
+      for (let i = 0; i < 4; i++) n += nums.charAt(Math.floor(Math.random() * nums.length));
+      currentTicket = `${l}-${n}`;
+      document.getElementById('displayTicket').innerText = currentTicket;
+      document.getElementById('googleFormLinkBtn').href = GOOGLE_FORM_URL;
+      
+      const copyBtn = document.getElementById('copyBtn');
+      copyBtn.classList.remove('copied');
+      copyBtn.innerText = '📋 番号をコピー';
+    }
+
+    function copyTicket() {
+      navigator.clipboard.writeText(currentTicket).then(() => {
+        const copyBtn = document.getElementById('copyBtn');
+        copyBtn.classList.add('copied');
+        copyBtn.innerText = '✓ コピー完了！';
+        showToast("✓ 受付番号【" + currentTicket + "】をコピーしました！");
+      });
+    }
+
+    async function searchStatus() {
+      const id = document.getElementById('inputCheckTicket').value.trim().toUpperCase();
+      hideInlineMsg('statusInlineMsg');
+
+      if (!id) {
+        showInlineMsg('statusInlineMsg', '受付番号を入力してください');
+        return;
+      }
+
+      const btn = document.getElementById('btnCheckStatus');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>確認中...';
+
+      try {
+        const res = await fetch(`${GAS_API_URL}?id=${encodeURIComponent(id)}&t=${Date.now()}`);
+        const data = await res.json();
+
+        if (!data.found) {
+          showInlineMsg('statusInlineMsg', data.message);
+          document.getElementById('resultContainer').style.display = 'none';
+          return;
+        }
+
+        document.getElementById('userProblemText').innerText = data.problem;
+        const replyArea = document.getElementById('supportReplyText');
+        replyArea.innerHTML = data.reply || '<span style="color:#64748b;">現在確認・対応を行っております。回答完了まで今しばらくお待ちください。</span>';
+
+        const fill = document.getElementById('progressFill');
+        const s1 = document.getElementById('step1'), s2 = document.getElementById('step2'), s3 = document.getElementById('step3');
+        s1.className = 'step-item'; s2.className = 'step-item'; s3.className = 'step-item';
+
+        if (data.status === '受付済み') {
+          s1.classList.add('active'); fill.style.width = '0%';
+        } else if (data.status === '対応中') {
+          s1.classList.add('completed'); s2.classList.add('active'); fill.style.width = '40%';
+        } else if (data.status === '回答完了') {
+          s1.classList.add('completed'); s2.classList.add('completed'); s3.classList.add('completed'); fill.style.width = '80%';
+        }
+
+        document.getElementById('resultContainer').style.display = 'block';
+      } catch (err) {
+        showInlineMsg('statusInlineMsg', '通信エラーが発生しました。時間をおいて再試行してください。');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '状況を確認する';
+      }
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('adminPasswordInput').value;
+      hideInlineMsg('authInlineMsg');
+
+      if (!pass) {
+        showInlineMsg('authInlineMsg', 'パスワードを入力してください');
+        return;
+      }
+      adminAuthPassword = pass;
+      showScreen('screen-admin-dashboard');
+      loadAdminList();
+    }
+
+    async function loadAdminList() {
+      const container = document.getElementById('adminListContainer');
+      container.innerHTML = "<p style='color:var(--text-muted); text-align:center;'>読み込み中...</p>";
+
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=adminList&password=${encodeURIComponent(adminAuthPassword)}&t=${Date.now()}`);
+        const data = await res.json();
+        
+        if (!data.success) {
+          goToAdminAuth();
+          showInlineMsg('authInlineMsg', data.message);
+          return;
+        }
+
+        fullAdminList = data.list || [];
+        updateCounts();
+        renderAdminList();
+
+      } catch (err) {
+        container.innerHTML = "<p style='color:#be123c; text-align:center;'>一覧の取得に失敗しました。</p>";
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('count-all').innerText = fullAdminList.length;
+      document.getElementById('count-pending').innerText = fullAdminList.filter(x => x.status === '受付済み').length;
+      document.getElementById('count-progress').innerText = fullAdminList.filter(x => x.status === '対応中').length;
+      document.getElementById('count-done').innerText = fullAdminList.filter(x => x.status === '回答完了').length;
+    }
+
+    function filterAdminList(status, btnElem) {
+      currentFilterStatus = status;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnElem.classList.add('active');
+      renderAdminList();
+    }
+
+    function onSearchOrSortChange() {
+      renderAdminList();
+    }
+
+    // ★ 検索＆並び替え（クラス・出席番号・メアド対応）
+    function renderAdminList() {
+      const container = document.getElementById('adminListContainer');
+      const query = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+      const sortType = document.getElementById('adminSortSelect').value;
+
+      let list = currentFilterStatus === 'all' 
+        ? [...fullAdminList] 
+        : fullAdminList.filter(x => x.status === currentFilterStatus);
+
+      if (query) {
+        list = list.filter(item => {
+          return (item.id && item.id.toLowerCase().includes(query)) ||
+                 (item.name && item.name.toLowerCase().includes(query)) ||
+                 (item.className && item.className.toLowerCase().includes(query)) ||
+                 (item.studentNo && item.studentNo.toLowerCase().includes(query)) ||
+                 (item.email && item.email.toLowerCase().includes(query)) ||
+                 (item.problem && item.problem.toLowerCase().includes(query)) ||
+                 (item.reply && item.reply.toLowerCase().includes(query)) ||
+                 (item.memo && item.memo.toLowerCase().includes(query));
+        });
+      }
+
+      if (sortType === 'newest') {
+        list.sort((a, b) => b.timestamp - a.timestamp);
+      } else if (sortType === 'oldest') {
+        list.sort((a, b) => a.timestamp - b.timestamp);
+      } else if (sortType === 'class') {
+        list.sort((a, b) => (a.className || '').localeCompare(b.className || ''));
+      } else if (sortType === 'status') {
+        const order = { '受付済み': 1, '対応中': 2, '回答完了': 3 };
+        list.sort((a, b) => (order[a.status] || 99) - (order[b.status] || 99));
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = "<p style='color:var(--text-muted); text-align:center; padding:20px 0;'>該当するお問い合わせはありません。</p>";
+        return;
+      }
+
+      let html = "";
+      list.forEach(item => {
+        let badgeStyle = item.status === '回答完了' ? 'background:#dcfce7;color:#15803d;' : (item.status === '対応中' ? 'background:#dbeafe;color:#1e40af;' : 'background:#fef3c7;color:#92400e;');
+        let memoBadge = item.memo ? `<span style="font-size:0.7rem; background:#f3e8ff; color:#7e22ce; padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:bold;">📝 メモあり</span>` : '';
+
+        // 生徒情報の組み立て（例: 3HR 15番 山田 太郎）
+        let studentTag = "";
+        if (item.className || item.studentNo) {
+          studentTag = `<span class="user-info-badge">${item.className || ''} ${item.studentNo || ''}</span>`;
+        }
+
+        html += `
+          <div class="admin-item" onclick="openAdminEdit('${item.id}', '${escapeJs(item.problem)}', '${escapeJs(item.reply)}', '${item.status}', '${escapeJs(item.memo)}', '${escapeJs(item.className)}', '${escapeJs(item.studentNo)}', '${escapeJs(item.name)}', '${escapeJs(item.email)}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong style="color:var(--primary-dark);font-family:monospace;font-size:1.05rem;">${item.id}</strong>
+                ${studentTag}
+                ${memoBadge}
+              </div>
+              <span class="badge" style="${badgeStyle}">${item.status}</span>
+            </div>
+            <div style="font-size:0.86rem;margin-top:6px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.problem}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">
+              ${item.date} / ${item.name} (${item.email})
+            </div>
+          </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectStatus(status) {
+      currentSelectedStatus = status;
+      document.getElementById('stBtn-pending').className = 'status-btn' + (status === '受付済み' ? ' selected-pending' : '');
+      document.getElementById('stBtn-progress').className = 'status-btn' + (status === '対応中' ? ' selected-progress' : '');
+      document.getElementById('stBtn-done').className = 'status-btn' + (status === '回答完了' ? ' selected-done' : '');
+    }
+
+    function formatDoc(cmd, value = null) {
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand(cmd, false, value);
+      document.getElementById('editReplyEditor').focus();
+    }
+    function applyTextColor(color) {
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('foreColor', false, color);
+      document.getElementById('editReplyEditor').focus();
+    }
+    function applyHighlight(color) {
+      document.execCommand('styleWithCSS', false, true);
+      if (!document.execCommand('hiliteColor', false, color)) {
+        document.execCommand('backColor', false, color);
+      }
+      document.getElementById('editReplyEditor').focus();
+    }
+
+    // 編集モーダルを開く（生徒情報・メアドも表示）
+    function openAdminEdit(id, problem, replyHtml, status, memo, className, studentNo, name, email) {
+      currentEditingTicketId = id;
+      document.getElementById('editModalTitle').innerText = `返答作成: 【${id}】`;
+      
+      // 生徒情報テキストの整形
+      let infoStr = `${className || ''} ${studentNo || ''} ${name || '匿名'}`.trim();
+      document.getElementById('editStudentInfo').innerText = infoStr || '（情報なし）';
+      document.getElementById('editUserEmail').innerText = email || '（未登録）';
+      document.getElementById('editUserProblem').innerText = problem;
+      
+      document.getElementById('editReplyEditor').innerHTML = replyHtml || '';
+      document.getElementById('editMemoText').value = memo || '';
+      selectStatus(status || '受付済み');
+      document.getElementById('adminEditModal').style.display = 'block';
+      document.getElementById('adminEditModal').scrollIntoView({ behavior: 'smooth' });
+    }
+    function closeAdminEdit() { document.getElementById('adminEditModal').style.display = 'none'; }
+
+    async function saveAdminReply() {
+      const btn = document.getElementById('btnSaveReply');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>保存中...';
+
+      const replyHtml = document.getElementById('editReplyEditor').innerHTML;
+      const memoText = document.getElementById('editMemoText').value.trim();
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            id: currentEditingTicketId,
+            reply: replyHtml,
+            status: currentSelectedStatus,
+            memo: memoText,
+            password: adminAuthPassword
+          })
+        });
+        const result = await res.json();
+        if (result.success) {
+          showToast("✓ " + result.message);
+          closeAdminEdit();
+          loadAdminList();
+        } else {
+          showToast(result.message);
+        }
+      } catch (err) {
+        showToast("保存エラーが発生しました。");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '保存して更新';
+      }
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, ' ');
+    }
+		</script>
+</body>
+
+</html>
